@@ -2,6 +2,7 @@ export type EventDetails = {
  feeNpr: number | null;
  qrImage?: string;
  routeMapImage?: string;
+ routeFileUrl?: string;
  bibCollection: string | null;
  inclusions: string[];
 };

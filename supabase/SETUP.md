@@ -9,7 +9,7 @@
 
 Upload QR codes and route maps to a public Storage bucket for public event images, or use a trusted image host. Never upload medical or personal registration data to a public bucket.
 
-Without environment variables the public pages show sample data. Registration and membership submissions require Supabase. The /admin page remains a development preview. Use the Supabase dashboard to manage records until an authenticated admin interface is implemented.
+Without environment variables the public pages show sample data. Registration, membership submissions and the admin dashboard require Supabase.
 
 Before public launch, configure abuse protection and rate limiting on the two submission endpoints, and establish a retention policy for contact and optional injury information. Use a persistent server runtime with the environment variables configured.
 
@@ -28,6 +28,10 @@ Run migrations/003_runner_divisions.sql. In Admin > Runners, set each runner's c
 
 ## Event image uploads
 Run migrations/005_event_images.sql. In Admin > Events, upload PNG, JPEG or WebP images up to 5 MB for the payment QR and route map. Save the event after upload. Images are stored publicly in the mokchya-event-images bucket. Admin distance fields use kilometres, converted to metres for storage.
+
+## Member management and payment screenshots
+
+Run migrations/007_members_and_payment_screenshots.sql in the Supabase SQL Editor before using the updated dashboard and registration form. Deleting an event also deletes its registrations and results. The Members tab supports creating, editing and deleting membership requests. New payment screenshots are stored in the private mokchya-payment-screenshots bucket and can be viewed from registration details while signed in as an admin. Existing payment references remain available for older registrations.
 
 ## Search settings
 Set NEXT_PUBLIC_SITE_URL in .env.local and your hosting environment to the full public HTTPS domain. This sets canonical URLs, social previews and sitemap addresses.

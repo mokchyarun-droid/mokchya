@@ -239,3 +239,51 @@
 /* Center the admin login presentation */
 .page:has(.admin-login)>.eyebrow,.page:has(.admin-login)>h1{text-align:center}
 .page .admin-login{width:min(100%,480px);margin:clamp(24px,4vw,56px) auto;align-self:auto}
+.legal-content{max-width:850px;line-height:1.75}
+.legal-content section{margin:2.5rem 0;scroll-margin-top:2rem}
+.legal-content h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2}
+.legal-content h3{margin:1.6rem 0 .4rem;font-size:1.2rem}
+.legal-content p{margin:.6rem 0}
+.legal-content a,.consent a{text-decoration:underline;text-underline-offset:3px}
+.legal-links{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem 0;border-block:1px solid #c5ae91}
+.run-register .consent input[type=checkbox]{width:24px;height:24px;min-width:24px;flex:0 0 24px;margin:2px 0 0;accent-color:var(--indigo);cursor:pointer}
+.run-register .consent{cursor:pointer}
+.about-gallery{margin:clamp(24px,4vw,56px) 0}
+.gallery-frame{height:clamp(220px,45vw,520px);overflow:hidden;background:var(--indigo);border-radius:10px;animation:gallery-enter .45s ease both}
+.gallery-frame img,.gallery-frame video{width:100%;height:100%;object-fit:contain}
+@keyframes gallery-enter{from{opacity:.4;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+.gallery-controls{display:flex;align-items:center;gap:12px;margin-top:12px}
+.gallery-controls button,.community-admin button:not(.cta){padding:8px 14px;border:1px solid var(--stone);cursor:pointer}
+.merch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.merch-card{border:1px solid var(--stone);border-radius:10px;overflow:hidden;align-self:start}
+.merch-card>img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.merch-card-body{padding:20px;display:grid;gap:12px}
+.community-admin{display:grid;gap:16px}
+.admin-product-preview{width:160px;max-height:160px;object-fit:contain}
+@media(prefers-reduced-motion:reduce){.gallery-frame{animation:none}}
+
+.merch-grid{grid-template-columns:repeat(auto-fill,minmax(170px,210px));gap:16px;align-items:start}
+.merch-card>img{aspect-ratio:1/1;object-fit:cover}
+.merch-card-body{padding:12px;gap:8px}
+.merch-card-body h2{font-size:1rem;line-height:1.3;margin:0}
+.merch-card-body>p{font-size:.9rem;line-height:1.45;overflow-wrap:anywhere;margin:0}
+.merch-card-body .cta{font-size:.85rem;padding:8px 12px;text-align:center}
+@media(max-width:560px){
+ .merch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .merch-card-body{padding:10px}
+ .merch-card-body .run-register{grid-column:1/-1;padding:8px}
+}
+.about-gallery{padding:0}
+.gallery-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:3px;padding:4px;scrollbar-width:thin}
+.gallery-strip .gallery-thumb{position:relative;flex:0 0 clamp(100px,15vw,160px);aspect-ratio:1;overflow:hidden;border-radius:8px;background:var(--indigo);scroll-snap-align:start;padding:0!important;margin:0!important;cursor:pointer}
+.gallery-thumb img,.gallery-thumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.gallery-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.65);color:white}
+.gallery-dialog{position:fixed;inset:0;margin:auto;width:min(900px,94vw);max-width:94vw;max-height:92vh;border:0;border-radius:10px;padding:16px;background:var(--indigo);color:white;overflow:auto}
+.gallery-dialog::backdrop{background:rgba(0,0,0,.8)}
+.gallery-viewer{position:relative}
+.gallery-full-media{display:grid;place-items:center;min-height:100px;padding-top:30px}
+.gallery-full-media img,.gallery-full-media video{display:block;max-width:100%;max-height:70vh;object-fit:contain}
+.gallery-close{position:absolute;right:0;top:0;font-size:26px;line-height:1;cursor:pointer}
+.gallery-dialog .gallery-controls{justify-content:center}
+.gallery-dialog .gallery-controls button{color:white;border-color:#a6a39d}
+@media(prefers-reduced-motion:reduce){.gallery-strip{scroll-behavior:auto}}

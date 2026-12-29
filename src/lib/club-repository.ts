@@ -4,7 +4,7 @@ import {database,supabaseConfigured} from "@/lib/supabase";
 import {events as sampleEvents,runners as sampleRunners,results as sampleResults,type RunEvent,type Runner,type RunResult} from "@/data/mock";
 import {eventDetails,type EventDetails} from "@/data/event-details";
 
-type EventRow={id:string;slug:string;title:string;description:string;event_date:string;start_time:string|null;meeting_location:string;distance_meters:number|null;accessibility_information:string;registration_status:string;fee_npr:number|null;qr_image:string|null;route_map_image:string|null;bib_collection:string|null;inclusions:string[]};
+type EventRow={id:string;slug:string;title:string;description:string;event_date:string;start_time:string|null;meeting_location:string;distance_meters:number|null;accessibility_information:string;registration_status:string;fee_npr:number|null;qr_image:string|null;route_map_image:string|null;route_file_url?:string|null;bib_collection:string|null;inclusions:string[]};
 type RunnerRow={id:string;name:string;slug:string;joined_at:string;division:"female"|"male"|null};
 type ResultRow={id:string;runner_id:string;event_id:string;distance_meters:number;finish_time_seconds:number;result_date:string;publication_status:string};
 
@@ -23,7 +23,7 @@ export async function getClubData():Promise<ClubData>{
  events:ev.map(e=>({id:e.id,slug:e.slug,title:e.title,description:e.description,date:e.event_date,startTime:e.start_time,meetingLocation:e.meeting_location,distanceMeters:e.distance_meters,accessibilityInformation:e.accessibility_information,registrationStatus:e.registration_status})),
  runners:ru.map(r=>({id:r.id,name:r.name,slug:r.slug,joinedAt:r.joined_at,division:r.division})),
  results:re.filter(r=>runnerIds.has(r.runner_id)).map(r=>({id:r.id,runnerId:r.runner_id,eventId:r.event_id,distanceMeters:r.distance_meters,finishTimeSeconds:r.finish_time_seconds,resultDate:r.result_date,publicationStatus:r.publication_status})),
- details:Object.fromEntries(ev.map(e=>[e.slug,{feeNpr:e.fee_npr,qrImage:e.qr_image??undefined,routeMapImage:e.route_map_image??undefined,bibCollection:e.bib_collection,inclusions:e.inclusions??[]}])),memberCount,totalDistanceMeters,sample:false
+ details:Object.fromEntries(ev.map(e=>[e.slug,{feeNpr:e.fee_npr,qrImage:e.qr_image??undefined,routeMapImage:e.route_map_image??undefined,routeFileUrl:e.route_file_url??undefined,bibCollection:e.bib_collection,inclusions:e.inclusions??[]}])),memberCount,totalDistanceMeters,sample:false
  };
 }
 
